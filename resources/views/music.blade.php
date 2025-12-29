@@ -9,6 +9,7 @@
     {{-- Local CSS --}}
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
     <link rel="stylesheet" href="{{ asset('css/music.css') }}">
+    
 
     {{-- Font Awesome --}}
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -41,22 +42,42 @@
                 </div>
             </div>
         </div>
+<div class="search-section">
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search all musics..." id="searchInput">
+        <button class="search-btn" onclick="searchProducts()"><i class="fa fa-search"></i></button>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filter-section">
+<div class="subcategory-buttons">
+    <button class="sub-btn active" data-id="all">All Categories</button>
+
+    @if($category && $category->subcategories->count())
+        @foreach($category->subcategories as $sub)
+            <button class="sub-btn" data-id="{{ $sub->id }}">{{ $sub->name }}</button>
+        @endforeach
+    @endif
+</div>
+</div>
 
         <!-- Recently Uploaded -->
         <div class="recently-played">
             <div class="section-header">
                 <h3 class="section-title">Recently Uploaded</h3>
-                <a href="#" class="view-more" id="viewMoreBtn">View More</a>
+                
             </div>
 
             <div class="musics-grid" id="albumsGrid">
                 @foreach ($musics as $music)
                     <div class="music-card"
-                         data-file="{{ asset($music->file_path) }}"
-                         data-title="{{ $music->title }}"
-                         data-artist="{{ $music->type }}"
-                         data-thumbnail="{{ asset($music->thumbnail ?? 'img/default_album.jpg') }}">
-                        
+     data-file="{{ asset($music->file_path) }}"
+     data-title="{{ $music->title }}"
+     data-artist="{{ $music->type }}"
+     data-subcategory-id="{{ $music->subcategory_id ?? 'all' }}"
+     data-thumbnail="{{ asset($music->thumbnail ?? 'img/default_album.jpg') }}">
+
                         <div class="music-image">
                             <img src="{{ asset($music->thumbnail ?? '/img/default_album.jpg') }}" alt="{{ $music->title }}">
                             <div class="music-overlay">
@@ -86,14 +107,14 @@
             <h2>Weekly Top 15</h2>
             <div class="top-tracks-grid">
                 @foreach ($musics->take(15) as $index => $music)
-                    <div class="track-item">
+                    <div class="track-item" data-file="{{ asset($music->file_path) }}">
                         <span class="track-number">{{ sprintf('%02d', $index + 1) }}</span>
                         <img src="{{ asset($music->thumbnail ?? 'img/default_album.jpg') }}" alt="{{ $music->title }}" class="track-image">
                         <div class="track-info">
                             <h4>{{ $music->title }}</h4>
                             <p>{{ $music->type }}</p>
                         </div>
-                        <span class="track-duration">{{ gmdate('i:s', $music->duration ?? 0) }}</span>
+                        
                         <button class="play-now-btn play-btn-album">Play Now</button>
                     </div>
                 @endforeach
@@ -139,10 +160,24 @@
         <button class="action-btn"><i class="fas fa-redo"></i></button>
         <button class="action-btn">Quality <i class="fas fa-chevron-down"></i></button>
         
-            <form action="{{ route('cart.add', $music->id) }}" method="POST">
-             @csrf
-            <button type="submit" class="queue-btn-player">Add</button>
-            </form>
+           @foreach($musics as $music)
+<div class="music-card" 
+     data-file="{{ asset($music->file_path) }}" 
+     data-title="{{ $music->title }}" 
+     data-artist="{{ $music->artist ?? '' }}" 
+     data-thumbnail="{{ asset($music->thumbnail ?? 'img/default_album.jpg') }}">
+     
+    <h4>{{ $music->title }}</h4>
+    <p>{{ $music->artist ?? '' }}</p>
+
+    <form action="{{ route('cart.add', $music->id) }}" method="POST">
+        @csrf
+        <button type="submit" class="queue-btn-player">Add</button>
+    </form>
+
+</div>
+@endforeach
+
             
         
     </div>
@@ -154,6 +189,7 @@
 <script>
 let currentIndex = 0;
 let musics = Array.from(document.querySelectorAll('.music-card'));
+let topTracks = Array.from(document.querySelectorAll('.track-item'));
 let audio = document.getElementById('audioPlayer');
 let playerTitle = document.getElementById('playerTitle');
 let playerArtist = document.getElementById('playerArtist');
@@ -194,7 +230,7 @@ function playMusic(index) {
         audio.pause();
         audio.currentTime = 0;
         playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
-    }, 35000); // 15000 ms = 15 seconds
+    }, 15000); // 15000 ms = 15 seconds
 }
 
 
@@ -300,8 +336,84 @@ repeatBtn.addEventListener('click', () => {
     repeatBtn.style.color = isRepeated ? '#00f7ff' : '';
 });
 
+// Function to play any track
+function playTrack(file, title, artist, thumbnail) {
+    if(!file) return alert("Audio file not found!");
+
+    audio.src = file;
+    audio.currentTime = 0;
+    audio.play();
+
+    playerTitle.textContent = title;
+    playerArtist.textContent = artist;
+    playerThumbnail.src = thumbnail;
+    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+}
+
+// Album grid buttons
+musics.forEach((music, index) => {
+    let btn = music.querySelector('.play-btn-album');
+    if(btn){
+        btn.addEventListener('click', () => {
+            playTrack(
+                music.dataset.file,
+                music.dataset.title,
+                music.dataset.artist,
+                music.dataset.thumbnail
+            );
+        });
+    }
+});
+
+// Weekly Top 15 buttons
+topTracks.forEach(track => {
+    let btn = track.querySelector('.play-btn-album');
+    if(btn){
+        btn.addEventListener('click', () => {
+            let file = track.dataset.file; 
+            let title = track.querySelector('h4').textContent;
+            let artist = track.querySelector('p').textContent;
+            let thumbnail = track.querySelector('img').src;
+
+            playTrack(file, title, artist, thumbnail);
+        });
+    }
+});
+
+
 
 </script>
+<script>
+function filterMusic() {
+    let searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    let selectedSub = document.querySelector('.sub-btn.active')?.getAttribute('data-id') || 'all';
+    let allCards = document.querySelectorAll('.music-card');
 
+    allCards.forEach(card => {
+        let title = card.getAttribute('data-title').toLowerCase();
+        let artist = card.getAttribute('data-artist').toLowerCase();
+        let subId = card.getAttribute('data-subcategory-id');
+
+        // Match search & subcategory
+        let matchesSearch = title.includes(searchTerm) || artist.includes(searchTerm);
+        let matchesSub = (selectedSub === 'all') || (subId == selectedSub);
+
+        card.style.display = (matchesSearch && matchesSub) ? 'block' : 'none';
+    });
+}
+
+// Search as you type
+document.getElementById('searchInput').addEventListener('input', filterMusic);
+
+// Subcategory buttons click
+let subButtons = document.querySelectorAll('.sub-btn');
+subButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+        subButtons.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        filterMusic(); // run filtering on subcategory click
+    });
+});
+</script>
 </body>
 </html>

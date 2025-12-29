@@ -8,8 +8,6 @@
 
         <a href="{{ route('publisher.uploads.create') }}" class="btn btn-info mb-3">Add New Upload</a>
 
-       
-
         <div class="table-responsive">
           <table class="table table-hover">
             <thead>
@@ -17,12 +15,13 @@
                 <th>#</th>
                 <th>Thumbnail</th>
                 <th>Title</th>
-                <th>Description</th> <!-- New Column -->
+                <th>Description</th>
                 <th>Category</th>
+                <th>Sub Category</th>
                 <th>Type</th>
                 <th>Price</th>
                 <th>Commission</th>
-                <th>Sample Images</th> <!-- New Column -->
+                <th>Sample Images</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -44,15 +43,16 @@
                   <td>{{ $upload->title }}</td>
 
                   <!-- Description -->
-                  <td>
-                    {{ Str::limit($upload->description, 15, '...') ?? 'No Description' }}
-                  </td>
+                  <td>{{ Str::limit($upload->description, 15, '...') ?? 'No Description' }}</td>
 
+                  <!-- Category & Subcategory -->
                   <td>{{ $upload->category->name ?? 'N/A' }}</td>
+                  <td>{{ $upload->subcategory->name ?? 'N/A' }}</td>
+
                   <td>{{ $upload->type }}</td>
                   <td>${{ number_format($upload->price,2) }}</td>
 
-                  {{-- Admin Commission --}}
+                  <!-- Admin Commission -->
                   <td>
                     @php
                       $commission = $upload->price * ($upload->admin_commission_percent ?? 0) / 100;
@@ -88,6 +88,9 @@
               @endforeach
             </tbody>
           </table>
+
+          <!-- Pagination -->
+          {{ $uploads->links() }}
         </div>
 
       </div>

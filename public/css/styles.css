@@ -33,6 +33,51 @@ body {
     padding: 0 20px;
 }
 
+.topbar {
+    width: 100%;
+    background: rgba(26, 26, 48, 0.95);
+    color: #fff;
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    transition: top 0.3s;
+}
+.topbar-left .dropdown-toggle {
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.topbar-right span {
+    margin-right: 15px;
+}
+
+.topbar-right a {
+    color: #fff;
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+.topbar-right a:hover {
+    color: #f02076;
+}
+
+
+.navbar {
+    position: fixed;
+    top:35px; /* default topbar height */
+    left: 0;
+    width: 100%;
+    background: rgba(26,26,46,0.95);
+    z-index: 9998;
+    transition: top 0.3s;
+}
 /* Header */
 .header {
     position: fixed;
@@ -61,7 +106,7 @@ body {
     transform: translateX(-50%);
 }
 .logo img {
-    max-width: 140px;
+    max-width: 200px;
 }
 
 /* Nav Menu */
@@ -81,7 +126,7 @@ body {
 .nav-item a:hover {
     color: var(--primary-pink);
 }
-.nav-item.active a {
+.nav-item.active {
     border-bottom: 2px solid var(--primary-pink);
     padding-bottom: 4px;
 }
@@ -285,6 +330,7 @@ body {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    margin-top: 100px;
 }
 
 .hero-bg {

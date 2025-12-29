@@ -177,3 +177,4 @@
     }
   });
 </script>
+@include('user.footer')

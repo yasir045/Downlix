@@ -39,7 +39,7 @@
       <div class="col-12 col-lg-6 col-xl-3 border-light">
         <div class="card-body">
           <h5 class="text-white mb-0 text-warning">
-            ${{ number_format($totalCommission,2) }}
+            {{ number_format($totalCommission,2) }}%
             <span class="float-right"><i class="fa fa-percentage text-warning"></i></span>
           </h5>
           <div class="progress my-3" style="height:3px;">
@@ -85,7 +85,7 @@
             <td>{{ $p->item_title }}</td>
             <td>{{ $p->upload->publisher->user->name ?? ($p->upload->publisher->name ?? 'N/A') }}</td>
             <td>${{ number_format($p->price,2) }}</td>
-            <td>${{ number_format($p->commission,2) }}</td>
+            <td>{{ number_format($p->commission,2) }}%</td>
             <td>${{ number_format($p->publisher_earning,2) }}</td>
             <td>{{ $p->created_at->format('Y-m-d H:i') }}</td>
           </tr>

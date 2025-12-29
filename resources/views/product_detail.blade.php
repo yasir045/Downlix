@@ -91,8 +91,7 @@
         <div class="meta-info">
           <span><i class="fas fa-dollar-sign"></i> {{ number_format($product->price, 2) }}</span>
           <span><i class="fas fa-user"></i>{{ $product->publisher && $product->publisher->user ? $product->publisher->user->name : 'Unknown Publisher' }}</span>
-          <span><i class="fas fa-download"></i> {{ $product->downloads_count ?? 0 }}</span>
-          <span><i class="fas fa-star"></i> 0 Rating</span>
+          
         </div>
       </div>
       <h1 class="detail-title">{{ $product->title }}</h1>
@@ -106,8 +105,7 @@
   <i class="fas fa-eye"></i> Preview
 </a>
 
-        <button class="btn-icon"><i class="fas fa-heart"></i></button>
-        <button class="btn-icon"><i class="fas fa-share"></i></button>
+        
       </div>
     </div>
   </section>

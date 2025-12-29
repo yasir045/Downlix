@@ -42,10 +42,31 @@
     <div class="container">
         <h1 class="section-title neon-glow">CODE MEETS CREATIVITY </h1>
         <p class="section-subtitle">Indie software designed to make life easier.</p>
+<div class="search-section">
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search all software..." id="searchInput">
+        <button class="search-btn" onclick="searchProducts()"><i class="fa fa-search"></i></button>
+    </div>
+</div>
+
+<div class="filter-section">
+    <div class="subcategories-buttons">
+        <button class="sub-btn active" data-id="all">All Categories</button>
+        @if($category && $category->subcategories->count())
+            @foreach($category->subcategories as $sub)
+                <button class="sub-btn" data-id="{{ $sub->id }}">{{ $sub->name }}</button>
+            @endforeach
+        @endif
+    </div>
+</div>
 
       <div class="software-grid" id="softwareGrid">
     @forelse($software as $soft)
-        <div class="software-card">
+        <div class="software-card"
+     data-title="{{ $soft->title }}"
+     data-type="{{ $soft->type }}"
+     data-subcategory-id="{{ $soft->subcategory_id ?? 'all' }}">
+
             <div class="software-image">
                 <img src="{{ asset($soft->thumbnail ?? $soft->file_path) }}" alt="{{ $soft->title }}">
                 <div class="software-overlay">
@@ -74,6 +95,37 @@
         </div>
     </div>
 </section>
+<script>
+function searchProducts() {
+    let searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    let selectedSub = document.querySelector('.sub-btn.active')?.getAttribute('data-id') || 'all';
+    let allCards = document.querySelectorAll('.software-card');
+
+    allCards.forEach(card => {
+        let title = card.getAttribute('data-title')?.toLowerCase() || '';
+        let type = card.getAttribute('data-type')?.toLowerCase() || '';
+        let subId = card.getAttribute('data-subcategory-id');
+
+        let matchesSearch = title.includes(searchTerm) || type.includes(searchTerm);
+        let matchesSub = (selectedSub === 'all') || (subId == selectedSub);
+
+        card.style.display = (matchesSearch && matchesSub) ? 'block' : 'none';
+    });
+}
+
+// Subcategory buttons filtering
+let subButtons = document.querySelectorAll('.sub-btn');
+subButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+        subButtons.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        searchProducts(); // update display
+    });
+});
+
+// Trigger search while typing
+document.getElementById('searchInput').addEventListener('input', searchProducts);
+</script>
 
 @include('include.footer')
 </body>

@@ -1,3 +1,84 @@
+/* =========================
+   FILTER DROPDOWNS
+   ========================= */
+.filter-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.filter-section select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: #fff;
+    color: #1a1a2e;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: 2px solid #00bcd4;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 220px;
+    position: relative;
+    box-shadow: 0 6px 15px rgba(0, 188, 212, 0.3);
+}
+
+.filter-section select:hover {
+    border-color: #e91e63;
+    color: #fff;
+    background: linear-gradient(90deg, #00bcd4, #e91e63);
+    box-shadow: 0 10px 20px rgba(233, 30, 99, 0.4);
+}
+
+/* Custom arrow using pseudo-element */
+.filter-section select::after {
+    content: '\25BC';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: #00bcd4;
+    pointer-events: none;
+}
+
+/* Dropdown options */
+.filter-section select option {
+    background: #fff;
+    color: #1a1a2e;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.filter-section select option:hover {
+    background: #00bcd4;
+    color: #fff;
+}
+
+/* Subcategory dropdown initially hidden */
+#subcategorySelect {
+    display: none;
+}
+
+/* Optional: make dropdown center aligned on page for mobile */
+@media screen and (max-width: 768px) {
+    .filter-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filter-section select {
+        width: 80%;
+        min-width: unset;
+        text-align: center;
+    }
+}
 
 
 
@@ -502,7 +583,7 @@
         .software-section {
             position: relative;
             padding: 60px 20px;
-            margin-top: 80px;
+            margin-top: 0px;
             background: #16213e;
         }
 
@@ -1221,5 +1302,56 @@
             }
         }
 
+
+/* Category Buttons - horizontal row */
+.category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 10px; /* space between category & subcategory */
+}
+
+/* Subcategory Buttons - separate row */
+.subcategory-buttons {
+    display: block; /* make it a block so it starts on new line */
+    width: 100%;   /* full width so it won't be next to category buttons */
+    margin-top: 10px;
+    justify-content: center;
+    
+    
+}
+
+/* Subcategory buttons inside container */
+.subcategory-buttons .sub-btn {
+    display: inline-block; /* buttons horizontally but on new line */
+    margin-right: 10px;
+    margin-bottom: 5px;
+}
+
+/* Buttons styling */
+.cat-btn,
+.sub-btn {
+    padding: 8px 16px;
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.cat-btn:hover,
+.sub-btn:hover {
+    background: #333;
+}
+
+.cat-btn.active,
+.sub-btn.active {
+    background: #00bcd4;
+    border-color: #00bcd4;
+    color: #fff;
+}
 
 

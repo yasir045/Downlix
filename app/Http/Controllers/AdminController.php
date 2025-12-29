@@ -92,7 +92,7 @@ class AdminController extends Controller
     {
         $publisher = Publisher::findOrFail($id);
         $publisher->delete(); // cascades to uploads (migration set onDelete cascade)
-        return redirect()->route('admin.publishers.index')->with('success','Publisher deleted.');
+        return redirect()->route('admin.publishers')->with('success','Publisher deleted.');
     }
 
     public function publishersUpdate(Request $request, $id)

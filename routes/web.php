@@ -1,10 +1,13 @@
 <?php
 
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PublisherController;
 use App\Http\Controllers\UserController;
@@ -13,22 +16,82 @@ use App\Http\Controllers\UploadController;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\WalletController;
+use App\Http\Controllers\DownloadController;
+use App\Http\Controllers\Admin\ProductFieldController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\BlogPageController;
+
 use Illuminate\Http\Request;
 
 // ----------------------- STATIC PAGES -----------------------
 // Route::get('/', function () { return view('index'); });
 Route::get('/', [CategoryController::class, 'homeGallery']);
 Route::view('/about', 'about');
-Route::view('/blog', 'blog');
+// Route::view('/blog', 'blog');
 Route::view('/contact', 'contact');
+
+Route::get('/test-contabo', function() {
+    try {
+        $fileName = 'test.txt';
+        $fileContent = 'Hello Contabo!';
+
+        // Upload file
+        $disk = Storage::disk('s3');
+        $disk->put($fileName, $fileContent);
+
+        // Check using allFiles()
+        $files = $disk->allFiles();
+        if (in_array($fileName, $files)) {
+            return '✅ Contabo connection working! File saved successfully: ' . $fileName;
+        }
+
+        return '❌ File not found on Contabo!';
+    } catch (\Exception $e) {
+        return '❌ Error: ' . $e->getMessage();
+    }
+});
+
+Route::get('/how-to-use', function () {
+    return view('publisher-guide'); 
+});
+// routes/web.php
+
+Route::get('/user-guide', function () {
+    return view('user-guide');
+});
+
+// Pricing Page Route
+Route::get('/pricing', function () {
+    return view('pricing');
+})->name('pricing');
+
+// Pricing Page Route
+Route::get('/privacy-policy', function () {
+    return view('privacy');
+})->name('privacy');
+
+Route::get('/Warning-&-Detection', function () {
+    return view('terms');
+})->name('terms');
+
+
 // Route::view('/downloads', 'downloads');
 // Route::view('/games', 'games');
 // Route::view('/software', 'software');
 // Route::view('/ebooks', 'ebooks');
 // Route::view('/music', 'music');
 // Route::view('/tools', 'tools');
-Route::get('/blog/{id}', function () { return view('blog-detail'); });
+// Route::get('/blog/{id}', function () { return view('blog-detail'); });
+Route::get('/blog', [BlogPageController::class, 'index'])->name('blogs.index');
 
+// AJAX search/filter
+Route::get('/blogs/search', [BlogPageController::class, 'search'])->name('blog.search');
+
+// Blog single view (optional)
+Route::get('/blog/{id}', [BlogPageController::class, 'show']);
+Route::get('/get-subcategories/{category}', [FrontendController::class, 'Subcategories']);
 Route::get('/downloads', [FrontendController::class, 'downloads'])->name('downloads');
 Route::get('/software', [FrontendController::class, 'software'])->name('software');
 Route::get('/ebooks', [FrontendController::class, 'ebooks'])->name('ebooks');
@@ -38,7 +101,10 @@ Route::get('/musics/json', [FrontendController::class, 'musicsJson'])->name('mus
 Route::get('/games', [FrontendController::class, 'games'])->name('games');
 Route::get('/product/{id}', [FrontendController::class, 'productDetail'])->name('product.show');
 Route::get('/product/{id}/preview', [FrontendController::class, 'preview'])->name('product.preview');
-
+Route::get('/sellers', [FrontendController::class, 'allPublishers']) ->name('publishers.all');
+Route::get('/seller/{id}', [FrontendController::class, 'showpublisher'])->name('seller.profile');
+// For showing a single upload
+Route::get('/uploads/{id}', [App\Http\Controllers\UploadController::class, 'show'])->name('uploads.show');
 
 // ----------------------- CONTACT FORM -----------------------
 Route::post('/contact/store', [ContactController::class, 'store'])->name('contact.send');
@@ -82,17 +148,59 @@ Route::prefix('admin')->group(function() {
     Route::get('/register', [AuthController::class, 'showAdminRegisterForm'])->name('admin.register.form');
     Route::post('/register', [AuthController::class, 'registerAdmin'])->name('admin.register');
 
-    // Protected admin routes
-    Route::middleware(['auth', 'role:admin'])->group(function() {
 
-        // Dashboard
-        Route::get('/dashboard', [AuthController::class, 'adminDashboard'])->name('admin.dashboard');
-        Route::get('/dashboard', [AuthController::class, 'Dashboard'])->name('admin.dashboard');
+Route::middleware(['auth', 'role:super_admin'])->group(function() {
+      // Dashboard
+        Route::get('super/dashboard', [AuthController::class, 'adminDashboard'])->name('admin.dashboard');
+        Route::get('super/dashboard', [AuthController::class, 'Dashboard'])->name('admin.dashboard');
         
-        // Customers & Publishers
+});
+Route::middleware(['auth', 'role:admin'])->name('jadmin.')->group(function() {
+    Route::get('dashboard', [PermissionController::class, 'jdashboard'])->name('dashboard');
+    Route::get('my-permissions', [PermissionController::class, 'jadmin'])->name('my-permissions');
+    // aur admin ke routes yahan
+});
+
+    // Protected admin routes
+    Route::middleware(['auth', 'role:super_admin|admin'])->group(function() {
+
+      
+        
         
        
 
+
+     Route::get('blogs', [BlogController::class, 'index'])->name('admin.blogs.index');          // List all blogs
+    Route::get('blogs/create', [BlogController::class, 'create'])->name('admin.blogs.create');   // Show create form
+    Route::post('blogs', [BlogController::class, 'store'])->name('admin.blogs.store');           // Store new blog
+    Route::get('blogs/{id}/edit', [BlogController::class, 'edit'])->name('admin.blogs.edit');    // Show edit form
+    Route::put('admin/blogs/{blog}', [BlogController::class, 'update'])->name('admin.blogs.update');
+    Route::delete('blogs/{id}', [BlogController::class, 'destroy'])->name('admin.blogs.destroy'); // Delete blog
+
+    // Role Routes
+    Route::get('roles', [RoleController::class, 'index'])->name('roles.index');
+    Route::get('roles/create', [RoleController::class, 'create'])->name('roles.create');
+    Route::post('roles/store', [RoleController::class, 'store'])->name('roles.store');
+    Route::get('roles/{id}/edit', [RoleController::class, 'edit'])->name('roles.edit');
+    Route::put('roles/{id}/update', [RoleController::class, 'update'])->name('roles.update');
+    Route::delete('roles/{id}/delete', [RoleController::class, 'destroy'])->name('roles.delete');
+
+    // Assign Permissions to Role
+    Route::get('roles/{id}/assign-permissions', [RoleController::class,'assignPermissionForm'])->name('roles.assign');
+    Route::post('roles/{id}/assign-permissions', [RoleController::class,'assignPermissionStore'])->name('roles.assign.store');
+
+    // Permission Routes
+    Route::get('permissions', [PermissionController::class,'index'])->name('permissions.index');
+    Route::get('permissions/create', [PermissionController::class,'create'])->name('permissions.create');
+    Route::post('permissions/store', [PermissionController::class,'store'])->name('permissions.store');
+    Route::get('permissions/{id}/edit', [PermissionController::class,'edit'])->name('permissions.edit');
+    Route::put('permissions/{id}/update', [PermissionController::class,'update'])->name('permissions.update');
+    Route::delete('permissions/{id}/delete', [PermissionController::class,'destroy'])->name('permissions.delete');
+
+
+
+
+        // Customers & Publishers
          Route::get('/publishers', [AdminController::class, 'publishersIndex'])->name('admin.publishers');
          Route::get('/publishers/{id}', [AdminController::class, 'publishersShow'])->name('admin.publishers.show');
          Route::post('/publishers/{id}/status', [AdminController::class, 'publishersToggleStatus'])->name('admin.publishers.status');
@@ -120,6 +228,21 @@ Route::prefix('admin')->group(function() {
            Route::put('categories/{id}', [CategoryController::class, 'update'])->name('admin.categories.update');
            Route::delete('categories/{id}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
 
+
+    Route::get('subcategories', [SubcategoryController::class, 'index'])->name('admin.subcategories.index');
+    Route::get('subcategories/create', [SubcategoryController::class, 'create'])->name('admin.subcategories.create');
+    Route::post('subcategories', [SubcategoryController::class, 'store'])->name('admin.subcategories.store');
+    Route::get('subcategories/{id}/edit', [SubcategoryController::class, 'edit'])->name('admin.subcategories.edit');
+    Route::put('subcategories/{id}', [SubcategoryController::class, 'update'])->name('admin.subcategories.update');
+    Route::delete('subcategories/{id}', [SubcategoryController::class, 'destroy'])->name('admin.subcategories.destroy');
+
+
+     Route::get('subcategories/{subcategory}/fields', [ProductFieldController::class, 'index'])->name('admin.product_fields.index');
+    Route::get('subcategories/{subcategory}/fields/create', [ProductFieldController::class, 'create'])->name('admin.product_fields.create');
+    Route::post('subcategories/{subcategory}/fields', [ProductFieldController::class, 'store'])->name('admin.product_fields.store');
+    Route::get('subcategories/{subcategory}/fields/{field}/edit', [ProductFieldController::class, 'edit'])->name('admin.product_fields.edit');
+    Route::put('subcategories/{subcategory}/fields/{field}', [ProductFieldController::class, 'update'])->name('admin.product_fields.update');
+    Route::delete('subcategories/{subcategory}/fields/{field}', [ProductFieldController::class, 'destroy'])->name('admin.product_fields.destroy');
 
 
            Route::get('uploads', [UploadController::class, 'index'])->name('admin.uploads.index');
@@ -175,6 +298,8 @@ Route::middleware(['auth', 'role:publisher'])->prefix('publisher')->name('publis
     Route::get('uploads/{id}/edit', [UploadController::class, 'edit'])->name('uploads.edit');
     Route::put('uploads/{id}', [UploadController::class, 'update'])->name('uploads.update');
     Route::delete('uploads/{id}', [UploadController::class, 'destroy'])->name('uploads.destroy');
+    Route::get('subcategories/{category}', [UploadController::class, 'getSubcategories']);
+    Route::get('subcategory-fields/{id}', [ProductFieldController::class, 'getExtraFields']);
 
     Route::get('profile/{id}', [PublisherController::class, 'profile'])->name('profile');
     Route::put('profile/{id}', [PublisherController::class, 'updateProfile'])->name('updateProfile');
@@ -225,6 +350,9 @@ Route::get('/user/search', [UserController::class, 'search'])->name('user.search
 
 
 });
+Route::get('/download/{upload_id}', [DownloadController::class, 'download'])
+     ->middleware('auth')
+     ->name('download.file');
 
 Route::get('/dashboard', [UserController::class, 'dashboard'])
     ->name('user.dashboard')
@@ -234,4 +362,64 @@ Route::get('/dashboard', [UserController::class, 'dashboard'])
 // ----------------------- FALLBACK -----------------------
 Route::fallback(function () {
     return response()->view('404', [], 404);
+});
+
+
+
+
+
+// ========== CACHE CLEAR ==========
+Route::get('/clear-cache', function () {
+    Artisan::call('config:clear');
+    Artisan::call('cache:clear');
+    Artisan::call('route:clear');
+    Artisan::call('view:clear');
+    return '✅ All caches cleared successfully!';
+});
+
+// ========== MIGRATE ==========
+Route::get('/migrate', function () {
+    Artisan::call('migrate', ['--force' => true]);
+    return '✅ Migrations executed successfully!';
+});
+
+// ========== MIGRATE FRESH + SEED ==========
+Route::get('/fresh-seed', function () {
+    Artisan::call('migrate:fresh', [
+        '--seed' => true,
+        '--force' => true,
+    ]);
+    return '✅ Database refreshed and seeders executed!';
+});
+
+// ========== RUN ONLY SEEDER ==========
+Route::get('/run-seeder', function () {
+    Artisan::call('db:seed', [
+        '--class' => 'FieldSeeder', // 👈 Change this to your seeder class name
+        '--force' => true,
+    ]);
+    return '✅ Seeder executed successfully!';
+});
+
+// ========== ROLLBACK LAST 2 MIGRATIONS ==========
+Route::get('/rollback-two', function () {
+    Artisan::call('migrate:rollback', [
+        '--step' => 2,
+        '--force' => true,
+    ]);
+    return '✅ Last 2 migrations rolled back!';
+});
+
+// ========== REFRESH LAST 2 MIGRATIONS ==========
+Route::get('/refresh-two', function () {
+    Artisan::call('migrate:rollback', [
+        '--step' => 2,
+        '--force' => true,
+    ]);
+
+    Artisan::call('migrate', [
+        '--force' => true,
+    ]);
+
+    return '✅ Last 2 migrations rolled back and recreated successfully!';
 });

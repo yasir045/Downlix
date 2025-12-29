@@ -27,9 +27,8 @@
                 <td>{{ $item->created_at->format('Y-m-d H:i') }}</td>
                 <td>
                   @if($item->upload && $item->upload->file_path)
-                    <a href="{{ asset($item->upload->file_path) }}" class="btn btn-sm btn-success" download>
-                      Download
-                    </a>
+                    <a href="{{ route('download.file', $item->upload->id) }}" class="btn btn-sm btn-success">Download</a>
+
                   @else
                     N/A
                   @endif

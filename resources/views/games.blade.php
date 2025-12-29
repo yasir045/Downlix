@@ -42,10 +42,34 @@
     <div class="container">
         <h1 class="section-title neon-glow">FUEL YOUR PLAY</h1>
         <p class="section-subtitle">Games that light up your world, fast, fun, and ready to go.</p>
+<div class="search-section">
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search all games..." id="searchInput">
+        <button class="search-btn" onclick="searchProducts()"><i class="fa fa-search"></i></button>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filter-section">
+
+    <div class="category-buttons">
+    <button class="sub-btn active" data-id="all">All Categories</button>
+
+    @if($category && $category->subcategories->count())
+        @foreach($category->subcategories as $sub)
+            <button class="sub-btn" data-id="{{ $sub->id }}">{{ $sub->name }}</button>
+        @endforeach
+    @endif
+</div>
+</div>
 
       <div class="games-grid" id="gamesGrid">
     @forelse($games as $game)
-        <div class="game-card">
+        <div class="game-card"
+     data-title="{{ $game->title }}"
+     data-type="{{ $game->type }}"
+     data-subcategory-id="{{ $game->subcategory_id ?? 'all' }}">
+
             <div class="game-image">
                 <img src="{{ asset($game->thumbnail ?? $game->file_path) }}" alt="{{ $game->title }}">
                 <div class="game-overlay">
@@ -73,7 +97,40 @@
         </div>
     </div>
 </section>
-
+<script src="{{ asset('js/category.js') }}"></script>
 @include('include.footer')
+
+<script>
+function searchProducts() {
+    let searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    let selectedSub = document.querySelector('.sub-btn.active')?.getAttribute('data-id') || 'all';
+    let allCards = document.querySelectorAll('.game-card');
+
+    allCards.forEach(card => {
+        let title = card.getAttribute('data-title')?.toLowerCase() || '';
+        let type = card.getAttribute('data-type')?.toLowerCase() || '';
+        let subId = card.getAttribute('data-subcategory-id');
+
+        let matchesSearch = title.includes(searchTerm) || type.includes(searchTerm);
+        let matchesSub = (selectedSub === 'all') || (subId == selectedSub);
+
+        card.style.display = (matchesSearch && matchesSub) ? 'block' : 'none';
+    });
+}
+
+// Subcategory buttons filtering
+let subButtons = document.querySelectorAll('.sub-btn');
+subButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+        subButtons.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        searchProducts(); // update display
+    });
+});
+
+// Trigger search while typing
+document.getElementById('searchInput').addEventListener('input', searchProducts);
+</script>
+
 </body>
 </html>

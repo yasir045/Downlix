@@ -10,28 +10,28 @@ class CartController extends Controller
 {
     // Add item to cart
     public function add($id)
-    {
-        $upload = Upload::findOrFail($id);
+{
+    $upload = Upload::findOrFail($id);
 
-        $cart = session()->get('cart', []);
+    $cart = session()->get('cart', []);
 
-        $cart[$id] = [
-            'title' => $upload->title,
-            'type' => $upload->type,
-            'price' => $upload->price
-        ];
+    $cart[$id] = [
+        'title' => $upload->title,
+        'type' => $upload->type,
+        'price' => $upload->price
+    ];
 
-        session()->put('cart', $cart);
+    session()->put('cart', $cart);
 
-        Activity::create([
-    'user_id' => Auth::id(),
-    'type' => 'Cart',
-    'description' => "Added {$upload->title} to cart",
-]);
+    Activity::create([
+        'user_id' => Auth::id(),
+        'type' => 'Cart',
+        'description' => "Added {$upload->title} to cart",
+    ]);
 
-
-        return redirect()->back()->with('success', 'Item added to cart!');
-    }
+    // ✅ Redirect to checkout after adding to cart
+    return redirect('/checkout')->with('success', 'Item added to cart!');
+}
 
     // View cart
     public function view()

@@ -1,3 +1,47 @@
+<!--Start Back To Top Button-->
+    <a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i> </a>
+    <!--End Back To Top Button-->
+	
+	<!--Start footer-->
+	<footer class="footer">
+      <div class="container">
+        <div class="text-center">
+          Copyright © 2025 Downlix Publisher
+        </div>
+      </div>
+    </footer>
+	<!--End footer-->
+	
+ 
+   
+  </div><!--End wrapper-->
+
+   {{-- Bootstrap core JavaScript --}}
+  <script src="{{ asset('assets/js/jquery.min.js') }}"></script>
+  <script src="{{ asset('assets/js/popper.min.js') }}"></script>
+  <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
+   <script src='assets/plugins/fullcalendar/js/moment.min.js'></script>
+  <script src='assets/plugins/fullcalendar/js/fullcalendar.min.js'></script>
+  <script src="assets/plugins/fullcalendar/js/fullcalendar-custom-script.js"></script>
+
+  {{-- Simplebar JS --}}
+  <script src="{{ asset('assets/plugins/simplebar/js/simplebar.js') }}"></script>
+
+  {{-- Sidebar Menu JS --}}
+  <script src="{{ asset('assets/js/sidebar-menu.js') }}"></script>
+
+  {{-- Loader Scripts --}}
+  <script src="{{ asset('assets/js/jquery.loading-indicator.js') }}"></script>
+
+  {{-- Custom Scripts --}}
+  <script src="{{ asset('assets/js/app-script.js') }}"></script>
+
+  {{-- Chart.js --}}
+  <script src="{{ asset('assets/plugins/Chart.js/Chart.min.js') }}"></script>
+
+  {{-- Index JS --}}
+  <script src="{{ asset('assets/js/index.js') }}"></script>
+
 @if(session('success'))
 <script>
     window.onload = function() {

@@ -8,6 +8,7 @@ class Upload extends Model
     protected $fillable = [
         'publisher_id',
         'category_id',
+        'subcategory_id',
         'title',
         'description', 
         'type',
@@ -39,4 +40,11 @@ class Upload extends Model
     {
         return $this->hasMany(Download::class);
     }
+
+  
+public function subcategory()
+{
+    return $this->belongsTo(Subcategory::class);
+}
+
 }

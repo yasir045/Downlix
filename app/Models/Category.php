@@ -14,4 +14,9 @@ class Category extends Model
     {
         return $this->hasMany(Upload::class);
     }
+    public function subcategories()
+{
+    return $this->hasMany(\App\Models\Subcategory::class);
+}
+
 }

@@ -10,19 +10,21 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, $roles)
     {
-        // Check if user is logged in
         if (!Auth::check()) {
             return redirect('/login');
         }
 
-        // Multiple roles support (admin|publisher|user)
         $rolesArray = explode('|', $roles);
 
-        // Check if user role is allowed
-        if (!in_array(Auth::user()->role, $rolesArray)) {
-            abort(403, 'Unauthorized access'); // Forbidden
+        // Spatie HasRoles check
+        $user = Auth::user();
+
+        foreach ($rolesArray as $role) {
+            if ($user->hasRole($role)) {
+                return $next($request);
+            }
         }
 
-        return $next($request);
+        abort(403, 'Unauthorized access');
     }
 }

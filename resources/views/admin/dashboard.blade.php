@@ -38,7 +38,7 @@
 
 <div class="content-wrapper">
   <div class="container-fluid">
-    <h3 class="mb-4" style="color:var(--neon-cyan);">Admin Dashboard</h3>
+    <h3 class="mb-4" style="color:var(--neon-cyan);">Super Admin Dashboard</h3>
 
     <!-- Top Stats -->
     <div class="row row-group m-0">

@@ -15,6 +15,21 @@
   <link href="{{ asset('assets/css/icons.css') }}" rel="stylesheet"/>
   <link href="{{ asset('assets/css/sidebar-menu.css') }}" rel="stylesheet"/>
   <link href="{{ asset('assets/css/app-style.css') }}" rel="stylesheet"/>
+ <style>
+  .default-initial {
+  width: 40px;
+  height: 40px;
+  background-color: #6c5ce7; /* purple-ish background */
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 50%;
+}
+
+ </style>
 </head>
 
 <body class="bg-theme" style="background: linear-gradient(90deg, #000428, #004e92);">
@@ -23,101 +38,115 @@
 <div id="wrapper">
 
   <!-- Sidebar -->
-  <div id="sidebar-wrapper" data-simplebar data-simplebar-auto-hide="true">
+  <div id="sidebar-wrapper">
+
     <div class="brand-logo text-center">
       <a href="{{ route('admin.dashboard') }}">
         <img src="/img/logo.png" class="logo-icon mb-2" alt="logo">
       </a>
     </div>
 
-    <ul class="sidebar-menu do-nicescrol">
-      <li class="sidebar-header">MAIN NAVIGATION</li>
+    <ul class="sidebar-menu do-nicescroll">
+    <li class="sidebar-header">MAIN NAVIGATION</li>
 
-      <li class="{{ Request::is('admin/dashboard') ? 'active' : '' }}">
+    <li class="{{ Request::is('admin/dashboard') ? 'active' : '' }}">
         <a href="{{ route('admin.dashboard') }}">
-          <i class="zmdi zmdi-view-dashboard text-info"></i> 
-          <span>Dashboard</span>
+            <i class="zmdi zmdi-view-dashboard text-info"></i>
+            <span>Dashboard</span>
         </a>
-      </li>
+    </li>
 
-      <li class="{{ Request::is('admin/customers*') ? 'active' : '' }}">
+    <li class="{{ Request::is('admin/customers*') ? 'active' : '' }}">
         <a href="{{ route('admin.customers.index') }}">
-          <i class="zmdi zmdi-accounts text-info"></i>
-          <span>Customers</span>
+            <i class="zmdi zmdi-accounts text-info"></i>
+            <span>Customers</span>
         </a>
-      </li>
+    </li>
 
-      <li class="{{ Request::is('admin/publishers*') ? 'active' : '' }}">
+    <li class="{{ Request::is('admin/publishers*') ? 'active' : '' }}">
         <a href="{{ route('admin.publishers') }}">
-          <i class="zmdi zmdi-accounts-list text-info"></i>
-          <span>Publishers</span>
+            <i class="zmdi zmdi-accounts-list text-info"></i>
+            <span>Publishers</span>
         </a>
-      </li>
+    </li>
 
-      <li class="nav-item dropdown">
+    <li class="nav-item dropdown">
         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-          <i class="zmdi zmdi-collection-item text-info"></i> Categories
+            <i class="zmdi zmdi-collection-item text-info"></i> Categories
         </a>
-        <ul class="dropdown-menu shadow border-rounded" 
-            style="background: linear-gradient(90deg, #000428fd, #004e92b0); border: none; min-width: 220px;">
-          <li><a class="dropdown-item" href="{{ route('admin.categories.index') }}">➕ Add Category</a></li>
-          <li class="dropdown-divider"></li>
-          @foreach(\App\Models\Category::all() as $category)
-            <li>
-              <a class="dropdown-item" href="{{ route('admin.uploads.index') }}?category={{ $category->id }}">
-                {{ $category->name }}
-              </a>
-            </li>
-          @endforeach
+        <ul class="dropdown-menu shadow border-rounded">
+            <li><a class="dropdown-item" href="{{ route('admin.categories.index') }}">➕ Add Category</a></li>
+            <li><a class="dropdown-item" href="{{ route('admin.subcategories.index') }}">➕ Add Subcategory</a></li>
         </ul>
-      </li>
+    </li>
 
-      <li class="{{ Request::is('admin/uploads*') ? 'active' : '' }}">
+    <li class="{{ Request::is('admin/uploads*') ? 'active' : '' }}">
         <a href="{{ route('admin.uploads.index') }}">
-          <i class="zmdi zmdi-cloud-upload text-info"></i> 
-          <span>Uploads</span>
+            <i class="zmdi zmdi-cloud-upload text-info"></i>
+            <span>Uploads</span>
         </a>
-      </li>
+    </li>
 
-      <li class="{{ Request::is('admin/purchases*') ? 'active' : '' }}">
+     <li class="{{ Request::is('admin/blogs*') ? 'active' : '' }}">
+    <a href="{{ route('admin.blogs.index') }}">
+        <i class="zmdi zmdi-file-text zmdi-hc-fw text-info"></i>
+        <span>Blogs</span>
+    </a>
+</li>
+
+    <li class="{{ Request::is('admin/roles*') ? 'active' : '' }}">
+        <a href="{{ route('roles.index') }}">
+            <i class="zmdi zmdi-accounts-list text-info"></i>
+            <span>Roles</span>
+        </a>
+    </li>
+
+    <li class="{{ Request::is('admin/permissions*') ? 'active' : '' }}">
+        <a href="{{ route('permissions.index') }}">
+            <i class="zmdi zmdi-lock text-info"></i>
+            <span>Permissions</span>
+        </a>
+    </li>
+
+    <li class="{{ Request::is('admin/purchases*') ? 'active' : '' }}">
         <a href="{{ route('admin.purchases.index') }}">
-          <i class="zmdi zmdi-shopping-cart text-info"></i> 
-          <span>Purchases</span>
+            <i class="zmdi zmdi-shopping-cart text-info"></i>
+            <span>Purchases</span>
         </a>
-      </li>
+    </li>
 
-      <li class="{{ Request::is('admin/wallet*') ? 'active' : '' }}">
+    <li class="{{ Request::is('admin/wallet*') ? 'active' : '' }}">
         <a href="{{ route('admin.wallet') }}">
-          <i class="zmdi zmdi-money text-info"></i> 
-          <span>My Wallet</span>
+            <i class="zmdi zmdi-money text-info"></i>
+            <span>My Wallet</span>
         </a>
-      </li>
+    </li>
 
-      <li class="{{ Request::is('admin/messages*') ? 'active' : '' }}">
+    <li class="{{ Request::is('admin/messages*') ? 'active' : '' }}">
         <a href="{{ route('admin.messages') }}">
-          <i class="zmdi zmdi-email text-info"></i> 
-          <span>Messages</span>
+            <i class="zmdi zmdi-email text-info"></i>
+            <span>Messages</span>
         </a>
-      </li>
+    </li>
 
-      <li class="{{ Request::is('admin/profile*') ? 'active' : '' }}">
+    <li class="{{ Request::is('admin/profile*') ? 'active' : '' }}">
         <a href="{{ route('admin.profile') }}">
-          <i class="zmdi zmdi-face text-info"></i> 
-          <span>Profile</span>
+            <i class="zmdi zmdi-face text-info"></i>
+            <span>Profile</span>
         </a>
-      </li>
+    </li>
 
-      <li>
+    {{-- Logout --}}
+    <li>
         <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-          <i class="zmdi zmdi-power text-info"></i> 
-          <span>Logout</span>
+            Logout
         </a>
-      </li>
-    </ul>
+    </li>
+</ul>
+<form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+    @csrf
+</form>
 
-    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-      @csrf
-    </form>
   </div>
   <!-- End Sidebar -->
 
@@ -168,9 +197,13 @@
 <li class="nav-item">
   <a class="nav-link dropdown-toggle dropdown-toggle-nocaret" data-toggle="dropdown" href="#">
     <span class="user-profile">
-      <img src="{{ Auth::user()->profile_pic ? asset(Auth::user()->profile_pic) : asset('/img/admin-avatar.jpg') }}" 
-           class="img-circle" 
-           alt="admin avatar">
+      @if(Auth::user()->profile_pic)
+        <img src="{{ asset(Auth::user()->profile_pic) }}" class="img-circle" alt="admin avatar">
+      @else
+        <div class="img-circle default-initial">
+          {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+        </div>
+      @endif
     </span>
   </a>
   <ul class="dropdown-menu dropdown-menu-right">
@@ -178,8 +211,13 @@
       <a href="javascript:void();">
         <div class="media">
           <div class="avatar">
-            <img class="align-self-start mr-3" 
-                 src="{{ Auth::user()->profile_pic ? asset(Auth::user()->profile_pic) : asset('/img/admin-avatar.jpg') }}">
+            @if(Auth::user()->profile_pic)
+              <img class="align-self-start mr-3" src="{{ asset(Auth::user()->profile_pic) }}">
+            @else
+              <div class="img-circle default-initial">
+                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+              </div>
+            @endif
           </div>
           <div class="media-body">
             <h6 class="mt-2 user-title">{{ Auth::user()->name }}</h6>
@@ -189,10 +227,12 @@
       </a>
     </li>
     <li class="dropdown-divider"></li>
-   <li class="dropdown-item">
-    <a href="{{ route('admin.profile') }}" class="text-info">
+    <li class="dropdown-item">
+      <a href="{{ route('admin.profile') }}" class="text-info">
         <i class="icon-settings mr-2"></i> Settings
-    </a>
+      </a>
+    </li>
+  </ul>
 </li>
 
 <li class="dropdown-divider"></li>

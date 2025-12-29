@@ -279,7 +279,7 @@
           onApprove: function(data, actions) {
               return actions.order.capture().then(function(details) {
                   alert(`Payment successful! Thank you, ${details.payer.name.given_name}.`);
-                  window.location.href = "/checkout/success";
+                  window.location.href = "/dashboard";
               });
           },
           onError: function(err) {

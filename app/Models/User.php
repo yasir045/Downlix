@@ -2,79 +2,58 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    
     protected $fillable = [
-    'name',
-    'email',
-    'password',
-    'role',
-    'status',
-    'otp',
-    'is_verified',
-    'payment_status',
-    'profile_pic',
-];
+        'name',
+        'email',
+        'password',
+        'status',
+        'otp',
+        'is_verified',
+        'payment_status',
+        'profile_pic',
+    ];
 
-
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
 
+    // ------------------ RELATIONSHIPS ------------------
     public function publisherProfile()
-{
-    return $this->hasOne(\App\Models\Publisher::class, 'user_id');
-}
+    {
+        return $this->hasOne(\App\Models\Publisher::class, 'user_id');
+    }
 
-public function publisher()
-{
-    return $this->hasOne(Publisher::class);
-}
+    public function purchases()
+    {
+        return $this->hasMany(\App\Models\Purchase::class);
+    }
 
+    public function downloads()
+    {
+        return $this->hasMany(\App\Models\Download::class);
+    }
 
-public function purchases()
-{
-    return $this->hasMany(\App\Models\Purchase::class);
-}
+    public function uploads()
+    {
+        return $this->hasMany(\App\Models\Upload::class, 'publisher_id');
+    }
 
-public function downloads()
-{
-    return $this->hasMany(Download::class);
-}
-public function uploads()
-{
-    return $this->hasMany(Upload::class, 'publisher_id');
-}
-
-
+    // ------------------ REMOVE ROLE RELATION ------------------
+    // public function roleRelation() { return $this->belongsTo(\Spatie\Permission\Models\Role::class, 'role_id'); }
 }

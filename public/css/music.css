@@ -565,57 +565,8 @@
   transition: transform 0.4s ease;
 }
 
-.sidebar {
-  width: 60px;
-  background: rgba(30, 60, 114, 0.8);
-  padding: 90px 0 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 25px;
-  position: fixed;
-  left: 0;
-  top: 0;
-  height: 100vh;
-  z-index: 999;
-  transition: width 0.3s ease;
-  overflow-x: hidden;
-}
-
-.sidebar.collapsed {
-  width: 0px; /* Keep 15px always visible */
-  padding: 90px 0 20px;
-}
-
-.toggle-sidebar {
-  position: fixed;
-  top: 50%;
-  left: 60px; /* default when sidebar is open */
-  transform: translateY(-50%);
-  background: var(--neon-pink);
-  color: #fff;
-  width: 25px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 1000;
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
-  transition: left 0.3s ease;
-}
 
 
-
-
-.sidebar.collapsed + .toggle-sidebar {
-    left: 0;
-}
-
-.sidebar.collapsed ~ .main-content {
-    margin-left: 0;
-}
 
 .albums-scroll {
     display: flex;
@@ -918,4 +869,119 @@
     transform: rotate(0deg);
   }
 }
+
+.search-section {
+            margin: 40px;
+            text-align: center;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(236, 72, 153, 0.3);
+            border-radius: 30px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-input:focus {
+            border-color: rgba(236, 72, 153, 0.6);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background:  #00bcd4;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        @keyframes neonGlow {
+            from {
+                text-shadow: 0 0 20px #00bcd4, 0 0 30px #00bcd4, 0 0 40px #00bcd4;
+            }
+            to {
+                text-shadow: 0 0 30px #e91e63, 0 0 40px #e91e63, 0 0 50px #e91e63;
+            }
+        }
+
+.category-buttons {
+    display: block;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 10px; /* space between category & subcategory */
+}
+
+/* Subcategory Buttons - separate row */
+.subcategory-buttons {
+    display: flex; /* make it a block so it starts on new line */
+    width: 100%;   /* full width so it won't be next to category buttons */
+    margin-top: 10px;
+    justify-content: center;
+    
+    
+}
+
+/* Subcategory buttons inside container */
+.subcategory-buttons .sub-btn {
+    display: inline-block; /* buttons horizontally but on new line */
+    margin-right: 10px;
+    margin-bottom: 5px;
+}
+
+/* Buttons styling */
+.cat-btn,
+.sub-btn {
+    padding: 8px 16px;
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.cat-btn:hover,
+.sub-btn:hover {
+    background: #333;
+}
+
+.cat-btn.active,
+.sub-btn.active {
+    background: #00bcd4;
+    border-color: #00bcd4;
+    color: #fff;
+}
+
 

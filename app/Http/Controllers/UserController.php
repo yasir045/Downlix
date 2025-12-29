@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Activity;
+use Spatie\Permission\Models\Role;
 use App\Models\User;
 use App\Models\Purchase;
 use Illuminate\Support\Facades\Auth;   // ✅ Add this
@@ -105,19 +106,21 @@ class UserController extends Controller
 
         return redirect()->route('user.profile')->with('success', 'Profile updated successfully!');
     }
-    public function index(Request $request) {
-        $q = $request->input('q');
+public function index(Request $request)
+{
+    $q = $request->input('q');
 
-        $customers = User::where('role','user') // ✅ only customers
-            ->when($q, function($query,$q){
-                $query->where('name','like',"%$q%")
-                      ->orWhere('email','like',"%$q%");
-            })
-            ->orderBy('id','desc')
-            ->paginate(10);
+    $customers = User::role('user') // <- Spatie method
+                ->when($q, function($query, $q) {
+                    $query->where('name', 'like', "%$q%")
+                          ->orWhere('email', 'like', "%$q%");
+                })
+                ->orderBy('id', 'desc')
+                ->paginate(10);
 
-        return view('admin.customers.index',compact('customers','q'));
-    }
+    return view('admin.customers.index', compact('customers', 'q'));
+}
+
 
     public function show($id) {
         $customer = User::where('role','user')->findOrFail($id);

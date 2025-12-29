@@ -1,87 +1,221 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Neon Home Page Banner</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background-color: #0f0f1a;
-    }
-
-    .top-banner {
-      width: 100%;
-      padding: 30px 0 50px;
-      text-align: center;
-      background: linear-gradient(270deg, #0ff, #f0f, #0ff);
-      background-size: 600% 600%;
-      animation: neonBg 8s ease infinite;
-      overflow: hidden;
-    }
-
-    .top-banner h1 {
-      color: #fff;
-      font-size: 36px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      text-shadow: 0 0 10px #0ff, 0 0 20px #f0f;
-      animation: glowText 1.8s infinite alternate;
-      margin-bottom: 20px;
-    }
-
-    .slider {
-      width: 80%;
-      max-width: 500px;
-      margin: 0 auto;
-      border: 4px solid #fff;
-      border-radius: 12px;
-      box-shadow: 0 0 20px #f0f;
-      overflow: hidden;
-    }
-
-    .slider img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      transition: opacity 1s ease-in-out;
-    }
-
-    @keyframes neonBg {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes glowText {
-      0% { text-shadow: 0 0 5px #0ff, 0 0 10px #f0f; }
-      100% { text-shadow: 0 0 20px #f0f, 0 0 40px #0ff; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="top-banner">
-    <h1>Home Page</h1>
-    <div class="slider">
-      <img id="slideImage" src="{{ asset('images/1.jpg') }}" alt="Slide 1">
+{{-- Header/Navbar --}}
+<header class="header">
+    <div class="nav-item dropdown">
+        <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="languageDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+        >
+            🌐 Languages
+        </a>
+        <ul
+            class="dropdown-menu"
+            aria-labelledby="languageDropdown"
+            style="z-index: 9999"
+        >
+            <li>
+                <a class="dropdown-item lang-select" href="#" data-lang="en"
+                    ><img src="https://flagcdn.com/w20/us.png" />&nbsp;
+                    English</a
+                >
+            </li>
+            <li>
+                <a class="dropdown-item lang-select" href="#" data-lang="fr"
+                    ><img src="https://flagcdn.com/w20/fr.png" />
+                    &nbsp;French</a
+                >
+            </li>
+            <li>
+                <a class="dropdown-item lang-select" href="#" data-lang="es"
+                    ><img src="https://flagcdn.com/w20/es.png" />&nbsp;
+                    Spanish</a
+                >
+            </li>
+            <li>
+                <a class="dropdown-item lang-select" href="#" data-lang="ur"
+                    ><img src="https://flagcdn.com/w20/pk.png" />&nbsp; Urdu</a
+                >
+            </li>
+            <li>
+                <a class="dropdown-item lang-select" href="#" data-lang="ar"
+                    ><img src="https://flagcdn.com/w20/sa.png" />&nbsp;
+                    Arabic</a
+                >
+            </li>
+        </ul>
     </div>
-  </div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Hamburger (only for mobile) -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
 
-  <script>
-    const images = [
-      "{{ asset('img/1.jpg') }}",
-      "{{ asset('img/2.jpg') }}",
-      "{{ asset('img/3.jpg') }}"
-    ];
-    let index = 0;
+            <!-- Logo Center -->
+            <div class="logo">
+                <img src="/img/logo.png" alt="Logo" />
+            </div>
 
-    setInterval(() => {
-      index = (index + 1) % images.length;
-      document.getElementById('slideImage').src = images[index];
-    }, 3000);
-  </script>
+            <!-- Nav Menu (visible for tablet/desktop) -->
+            <ul class="nav-menu">
+                <li class="nav-item {{ Request::is('/') ? 'active' : '' }}">
+                    <a href="{{ url('/') }}">HOME</a>
+                </li>
+                <li class="nav-item {{ Request::is('about') ? 'active' : '' }}">
+                    <a href="{{ url('/about') }}">ABOUT</a>
+                </li>
+                <li
+                    class="nav-item {{ Request::is('blog') || Request::is('blog/*') ? 'active' : '' }}"
+                >
+                    <a href="{{ url('/blog') }}">BLOG</a>
+                </li>
+                <li
+                    class="nav-item dropdown 
+        {{ Request::is('games') || Request::is('software') || Request::is('ebooks') || Request::is('music') || Request::is('tools') ? 'active' : '' }}"
+                >
+                    <a href="/downloads"
+                        >Downloads <i class="fas fa-chevron-down"></i
+                    ></a>
+                    <div class="dropdown-menu">
+                        <a href="{{ url('/games') }}">Games</a>
+                        <a href="{{ url('/software') }}">Software</a>
+                        <a href="{{ url('/ebooks') }}">eBooks</a>
+                        <a href="{{ url('/music') }}">Music</a>
+                        <a href="{{ url('/tools') }}">Utilities</a>
+                    </div>
+                </li>
+                <li
+                    class="nav-item {{ Request::is('contact') ? 'active' : '' }}"
+                >
+                    <a href="{{ url('/contact') }}">CONTACTS</a>
+                </li>
+            </ul>
 
-</body>
-</html>
+            <!-- Icons Right -->
+            <div class="nav-icons">
+                <a href="{{ url('/checkout') }}" class="nav-icon cart">
+                    <i class="fas fa-save"></i>
+                    <span class="cart-count"
+                        >{{ count(session('cart', [])) }}</span
+                    >
+                </a>
+
+                @guest
+                <div class="nav-icon">
+                    <a class="btn read-more-btn" href="{{ url('/auths') }}"
+                        >Login</a
+                    >
+                </div>
+                @endguest @auth
+                <div class="nav-icon">
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn read-more-btn">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+                @endauth
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Sidebar (only for mobile) -->
+<div class="sidebar" id="sidebar">
+    <ul>
+        <li><a href="{{ url('/') }}">HOME</a></li>
+        <li><a href="{{ url('/about') }}">ABOUT</a></li>
+        <li><a href="{{ url('/blog') }}">BLOG</a></li>
+        <li><a href="{{ url('/downloads') }}">DOWNLOADS</a></li>
+        <li><a href="{{ url('/contact') }}">CONTACTS</a></li>
+    </ul>
+</div>
+<div class="overlay" id="overlay"></div>
+<script>
+    const hamburger = document.getElementById("hamburger");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+
+    hamburger.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+        overlay.classList.toggle("active");
+        hamburger.classList.toggle("open");
+    });
+
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        overlay.classList.remove("active");
+        hamburger.classList.remove("open");
+    });
+</script>
+<div id="toast-container"></div>
+
+@if(session('success'))
+<script>
+    showToast("{{ session('success') }}", "success");
+</script>
+@endif @if(session('error'))
+<script>
+    showToast("{{ session('error') }}", "error");
+</script>
+@endif
+<style>
+    body > .skiptranslate:nth-child(1),
+    body > .skiptranslate iframe.goog-te-banner-frame {
+        display: none !important;
+        height: 0 !important;
+        width: 0 !important;
+        visibility: hidden !important;
+    }
+
+    body {
+        top: 0px !important;
+    }
+
+    .goog-logo-link,
+    .goog-te-gadget {
+        display: none !important;
+    }
+</style>
+<script>
+    function triggerTranslate(lang) {
+        const combo = document.querySelector(".goog-te-combo");
+        if (combo) {
+            combo.value = lang;
+            combo.dispatchEvent(new Event("change"));
+        } else {
+            alert("Google Translate not ready yet.");
+        }
+    }
+
+    // Dropdown link click
+    document.addEventListener("DOMContentLoaded", function () {
+        const links = document.querySelectorAll(".lang-select");
+        links.forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+                const lang = link.getAttribute("data-lang");
+                triggerTranslate(lang);
+            });
+        });
+    });
+</script>
+<div id="google_translate_element" style="display: none"></div>
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+            {
+                pageLanguage: "en",
+                includedLanguages: "en,fr,es,ur,ar",
+            },
+            "google_translate_element"
+        );
+    }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>

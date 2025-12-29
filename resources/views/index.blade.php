@@ -68,37 +68,38 @@
 
 
         <div class="features-grid">
-            <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
-                <div class="feature-icon">
-                    <img src="{{ asset('/img/Untitled-1-01.png') }}" alt="">
-                </div>
-                <h3 class="feature-title">INSTANT ACCESS</h3>
-            </div>
-            <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
-                <div class="feature-icon">
-                    <img src="{{ asset('/img/Untitled-1-02.png') }}" alt="">
-                </div>
-                <h3 class="feature-title">GAMES</h3>
-            </div>
-            <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
-                <div class="feature-icon">
-                    <img src="{{ asset('/img/Untitled-1-03.png') }}" alt="">
-                </div>
-                <h3 class="feature-title">MUSIC</h3>
-            </div>
-            <div class="feature-item" data-aos="fade-up" data-aos-delay="400">
-                <div class="feature-icon">
-                    <img src="{{ asset('/img/Untitled-1-04.png') }}" alt="">
-                </div>
-                <h3 class="feature-title">EBOOKS</h3>
-            </div>
-            <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
-                <div class="feature-icon">
-                    <img src="{{ asset('/img/Untitled-1-05.png') }}" alt="">
-                </div>
-                <h3 class="feature-title">SECURE DOWNLOADS</h3>
-            </div>
+    <a href="{{ route('downloads') }}" class="feature-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon">
+            <img src="{{ asset('/img/Untitled-1-01.png') }}" alt="">
         </div>
+        <h3 class="feature-title">INSTANT ACCESS</h3>
+    </a>
+    <a href="{{ route('games') }}" class="feature-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon">
+            <img src="{{ asset('/img/Untitled-1-02.png') }}" alt="">
+        </div>
+        <h3 class="feature-title">GAMES</h3>
+    </a>
+    <a href="{{ route('musics') }}" class="feature-item" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon">
+            <img src="{{ asset('/img/Untitled-1-03.png') }}" alt="">
+        </div>
+        <h3 class="feature-title">MUSIC</h3>
+    </a>
+    <a href="{{ route('ebooks') }}" class="feature-item" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-icon">
+            <img src="{{ asset('/img/Untitled-1-04.png') }}" alt="">
+        </div>
+        <h3 class="feature-title">EBOOKS</h3>
+    </a>
+    <a href="{{ route('software') }}" class="feature-item" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-icon">
+            <img src="{{ asset('/img/Untitled-1-05.png') }}" alt="">
+        </div>
+        <h3 class="feature-title">SOFTWARES</h3>
+    </a>
+</div>
+
 
         
     <!-- Text above video -->
@@ -150,14 +151,15 @@
                         
                     </div>
                     <div class="track-time">{{ $music->type ?? 'N/A' }}</div>
-                    <button class="track-play-btn"><i class="fas fa-play"></i></button>
+                    <button class="track-play-btn" onclick="window.location='{{ route('musics') }}'"><i class="fas fa-play"></i></button>
+
                 </div>
             @endforeach
         </div>
 
         <!-- Button to music page -->
         <div style="text-align: center; margin-top: 30px;">
-            <a href="{{ route('musics') }}" class="btn btn-pink">Start Listening</a>
+            <a href="{{ route('musics') }}" class="btn btn-cyan">Start Listening</a>
         </div>
     </div>
 </section>
@@ -183,25 +185,34 @@
                     @php
     $testimonials = [
         [
-            'name' => 'Maaz Malik',
-            'img' => 'maaz.jpg',
-            'text' => 'Using this platform has truly elevated my digital selling experience. It’s simple, fast, and reliable.'
-        ],
-        [
-            'name' => 'Muhammad Tayyab',
-            'img' => 'tayyab.jpg',
-            'text' => 'I’m impressed by how easy it is to manage my downloads. A great solution for creators and freelancers.'
-        ],
-        [
-            'name' => 'Yasir Ali',
-            'img' => 'yasir.jpg',
-            'text' => 'Everything just works perfectly. From product uploads to customer access—super smooth and professional.'
-        ],
-        [
-            'name' => 'Affan Asim',
-            'img' => 'Affan.jpg',
-            'text' => 'The user interface is clean and intuitive. I’ve received great feedback from my clients as well.'
-        ],
+        'name' => 'Downlix',
+        'img' => 'home page.png',
+        'text' => 'New testimonials coming soon!'
+    ],
+    [
+        'name' => 'Downlix',
+        'img' => 'home page.png',
+        'text' => 'New testimonials coming soon!'
+    ],
+        //     'name' => 'Downlix',
+        //     'img' => 'Home Page.png',
+        //     'text' => 'Coming Soon'
+        // ],
+        // [
+        //     'name' => 'Muhammad Tayyab',
+        //     'img' => 'tayyab.jpg',
+        //     'text' => 'I’m impressed by how easy it is to manage my downloads. A great solution for creators and freelancers.'
+        // ],
+        // [
+        //     'name' => 'Yasir Ali',
+        //     'img' => 'yasir.jpg',
+        //     'text' => 'Everything just works perfectly. From product uploads to customer access—super smooth and professional.'
+        // ],
+        // [
+        //     'name' => 'Affan Asim',
+        //     'img' => 'Affan.jpg',
+        //     'text' => 'The user interface is clean and intuitive. I’ve received great feedback from my clients as well.'
+        // ],
     ];
 @endphp
 

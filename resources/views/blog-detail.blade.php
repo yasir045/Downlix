@@ -9,335 +9,330 @@
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
     <link rel="stylesheet" href="{{ asset('css/blog.css') }}">
 
-
     {{-- Font Awesome --}}
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
     {{-- Google Fonts --}}
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <!-- Header -->
-  @include('include.header')
+@include('include.header')
 
-  
 <!-- Hero Section -->
 <section id="home" class="hero">
     <div class="hero-bg">
         <div class="hero-overlay"></div>
         <div class="hero-particles"></div>
     </div>
-    
+
     <div class="hero-content">
         <div class="hero-text">
-        
+
+            <!-- FIXED -->
             <h1 class="hero-title">
                 <span class="title-pink">BLOG DETAIL</span>
-                 <h3 class="">DOWNLIX &gt; BLOG</h3>
             </h1>
-            
-            
+
+            <h3 class="hero-subtitle">DOWNLIX &gt; BLOG</h3>
+
         </div>
     </div>
 </section>
 
-    <div class="detail-page">
-        
-        
 
-        <!-- Hero Section -->
-  
-        <section class="detail-hero">
-            <!-- Navigation -->
-      
-            <div class="container">
-                <div class="hero-meta">
-                    <span class="category-badge">PARTY</span>
-                    <div class="meta-info">
-                        <span><i class="fas fa-calendar"></i> September 11, 2024</span>
-                        <span><i class="fas fa-eye"></i> 5,847</span>
-                        <span><i class="fas fa-comment"></i> 23</span>
-                        <span><i class="fas fa-heart"></i> 342</span>
-                    </div>
-                </div>
-                <h1 class="detail-title">A NIGHT WITH THE STARS</h1>
-                <p class="detail-subtitle">Experience the ultimate celebrity party atmosphere with exclusive content and behind-the-scenes footage from Hollywood's most prestigious events.</p>
-                <div class="hero-actions">
-                    <button class="btn-primary">
-                        <i class="fas fa-download"></i>
-                        Download Now - $49.99
-                    </button>
-                    <button class="btn-secondary">
-                        <i class="fas fa-play"></i>
-                        Preview
-                    </button>
-                    <button class="btn-icon" title="Add to Favorites">
-                        <i class="fas fa-heart"></i>
-                    </button>
-                    <button class="btn-icon" title="Share">
-                        <i class="fas fa-share"></i>
-                    </button>
+<div class="detail-page">
+
+    <!-- Detail Hero -->
+    <section class="detail-hero">
+        <div class="container">
+            <div class="hero-meta">
+
+                <span class="category-badge">
+                    {{ $blog->category->name ?? 'UNCATEGORIZED' }}
+                </span>
+
+                <div class="meta-info">
+                    <span><i class="fas fa-calendar"></i> {{ $blog->date->format('M d, Y') }}</span>
+                    <span><i class="fas fa-eye"></i> {{ number_format($blog->views ?? 0) }}</span>
+                    <span><i class="fas fa-comment"></i> {{ $blog->comments ?? 0 }}</span>
+                    <span><i class="fas fa-heart"></i> {{ $blog->likes ?? 0 }}</span>
                 </div>
             </div>
-        </section>
 
+            <h1 class="detail-title">{{ $blog->title }}</h1>
 
+            <p class="detail-subtitle">{{ $blog->excerpt }}</p>
 
-        <!-- Content Layout -->
-        <section class="detail-content">
-            <div class="container">
-                <div class="content-layout">
-                    
-                    <!-- Main Content -->
-                    <div class="main-content">
-                        
-                        <!-- Description -->
-                        <div class="content-section">
-                            <h2>About This Experience</h2>
-                            <p>Step into the world of glamour and excitement with "A Night With The Stars" - an exclusive digital download package that captures the essence of Hollywood's most prestigious parties and events.</p>
-                            <p>Our professional film crew captured every magical moment in stunning 4K Ultra HD quality, ensuring that you experience the event as if you were there in person. From intimate celebrity conversations to spectacular performances, this content package delivers the complete VIP experience.</p>
-                            <p>This premium collection includes over 2.5 hours of carefully curated footage, featuring A-list celebrities, exclusive interviews, behind-the-scenes moments, and the most spectacular party highlights you've ever seen.</p>
-                        </div>
+        </div>
+    </section>
+</div>
 
-                       
+    <!-- Content -->
+    <section class="detail-content">
+        <div class="container">
+            <div class="content-layout">
 
-                       
-                    </div>
-
-                    <!-- Sidebar -->
-                    <div class="sidebar">
-                        
-                       
-                        <!-- Tags -->
-                        <div class="sidebar-card">
-                            <h3>Tags</h3>
-                            <div class="tags-list">
-                                <span class="tag">party</span>
-                                <span class="tag">celebrities</span>
-                                <span class="tag">exclusive</span>
-                                <span class="tag">4k</span>
-                                <span class="tag">premium</span>
-                                <span class="tag">hollywood</span>
-                                <span class="tag">vip</span>
-                                <span class="tag">behind-scenes</span>
-                            </div>
-                        </div>
-
-                        <!-- Support -->
-                        <div class="sidebar-card">
-                            <h3>Need Help?</h3>
-                            <p>Our support team is available 24/7 to help you with any questions about your download.</p>
-                            <button class="btn-support">
-                                <i class="fas fa-headset"></i>
-                                Contact Support
-                            </button>
-                        </div>
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="content-section">
+                        <h2>About This Experience</h2>
+                        {!! nl2br(e($blog->content)) !!}
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- More Content -->
-        <section class="more-content-section">
+    </section>
+
+
+    <!-- More Blogs -->
+    <section class="more-content-section">
+        <div class="container">
+            <h2 class="section-title">More Blogs</h2>
+
+            <div class="more-content-grid">
+                @foreach($moreBlogs as $item)
+                    <a href="{{ url('blog/'.$item->id) }}" class="more-content-item">
+                        <img src="{{ asset($item->image) }}" loading="lazy">
+                        <div class="more-content-overlay">
+                            <span class="more-category">{{ $item->category->name }}</span>
+                            <h4>{{ $item->title }}</h4>
+                            <span class="more-price">${{ $item->price }}</span>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+
+        </div>
+    </section>
+
+
+<!-- Footer -->
+<footer class="footer">
     <div class="container">
-        <h2 class="section-title">More Blogs</h2>
-        <div class="more-content-grid">
-            <div class="more-content-item">
-                <img src="{{ asset('img/game4.jpg') }}" alt="More Content 1" loading="lazy">
-                <div class="more-content-overlay">
-                    <span class="more-category">Games</span>
-                    <h4>Exclusive Club</h4>
-                    <span class="more-price">$29.99</span>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="/img/favicon.png" alt="">
+                    <div class="footer-logo-text">
+                        <h4>DOWNLIX</h4>                        
+                    </div>
                 </div>
+                <p class="footer-description">
+                    Your go-to place for top digital content—games, apps, eBooks, movies, and more. Keep discovering with our newest updates and offers.
+                </p>
+                <!-- Added link to User/Platform Guide -->
+                <p style="margin-top:10px;">
+                    <a href="{{ url('/user-guide') }}" style="color:#ff2e63; text-decoration:underline;">
+                        How to Use DOWNLIX (Guide)
+                    </a>
+                </p>
             </div>
-            <div class="more-content-item">
-                <img src="{{ asset('img/ebook4.jpg') }}" alt="More Content 2" loading="lazy">
-                <div class="more-content-overlay">
-                    <span class="more-category">EBOOKS</span>
-                    <h4>SOCIAL DEMANDS</h4>
-                    <span class="more-price">$44.99</span>
-                </div>
-            </div>
-            <div class="more-content-item">
-                <img src="{{ asset('img/music4.jpg') }}" alt="More Content 3" loading="lazy">
-                <div class="more-content-overlay">
-                    <span class="more-category">MUSIC</span>
-                    <h4>Music Festival</h4>
-                    <span class="more-price">$34.99</span>
-                </div>
-            </div>
-            <div class="more-content-item">
-                <img src="{{ asset('img/software.jpg') }}" alt="More Content 4" loading="lazy">
-                <div class="more-content-overlay">
-                    <span class="more-category">SOFTWARE</span>
-                    <h4>LATEST SOFTWARE</h4>
-                    <span class="more-price">$24.99</span>
-                </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">&copy; All Rights Reserved - Downlix {{ date('Y') }}</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61584249478611" class="social-link" target="_blank">
+    <i class="fab fa-facebook-f"></i>
+</a>
+
+<a href="https://www.reddit.com/u/Beautiful-Cheek-4965/s/UGVuY4PKnC" class="social-link" target="_blank">
+    <i class="fab fa-twitter"></i> <!-- Using twitter icon for reddit link -->
+</a>
+
+<a href="https://www.instagram.com/downlix25?igsh=OGFmZHp1bnVuZWZv" class="social-link" target="_blank">
+    <i class="fab fa-instagram"></i>
+</a>
+
+<a href="https://www.youtube.com/@Downlix25" class="social-link" target="_blank">
+    <i class="fab fa-youtube"></i>
+</a>
+
             </div>
         </div>
     </div>
-</section>
+</footer>
+
+<style>
+       
+
+        /* Fixed Image Wrapper */
+        .fixed-image-wrapper {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            z-index: 999;
+            cursor: pointer;
+        }
+
+        /* Circular Image */
+        .fixed-image-wrapper img.fixed-image {
+            width: 100%;
+            height: 100%;
+           
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .fixed-image-wrapper:hover img.fixed-image {
+            transform: scale(1.1);
+        }
+
+        /* Scroll Ring */
+        .fixed-image-wrapper svg.scroll-ring {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .fixed-image-wrapper svg.scroll-ring circle.progress {
+            transition: stroke-dasharray 0.3s ease;
+            stroke-linecap: round;
+        }
+    </style>
 
 
+    <!-- Fixed Image with Scroll Ring -->
+    <div class="fixed-image-wrapper" id="scrollTopBtn">
+        <img src="img/blog page.png" alt="Home Page" class="fixed-image">
+        
     </div>
 
+    <script>
+        // Update scroll progress
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
 
-    @include('include.footer')
+            const progressCircle = document.querySelector('.fixed-image-wrapper .progress');
+            progressCircle.setAttribute('stroke-dasharray', scrollPercent + ', 100');
+        });
+
+        // Scroll to top on click
+        document.getElementById('scrollTopBtn').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+
+
+<script src="{{ asset('js/script.js') }}"></script>
+
+
+@if(session('success'))
 <script>
- 
-const blogPosts = [
-  {
-    id: 1,
-    title: "Cyber Siege 2049",
-    excerpt: "A thrilling futuristic game with immersive graphics and intense multiplayer action.",
-    image: "/img/game.jpg",
-    category: "GAMES",
-    date: "July 20, 2024",
-    views: 7841,
-    comments: 45,
-    likes: 524,
-    price: 19.99,
-  },
-  {
-    id: 2,
-    title: "Lo-Fi Chill Beats Vol.3",
-    excerpt: "Relax and focus with this exclusive lo-fi music collection perfect for study and work.",
-    image: "/img/music.jpg",
-    category: "MUSIC",
-    date: "July 18, 2024",
-    views: 6203,
-    comments: 27,
-    likes: 341,
-    price: 9.99,
-  },
-  {
-    id: 3,
-    title: "Mastering Python in 30 Days",
-    excerpt: "An eBook that takes you from beginner to expert in Python programming with practical projects.",
-    image: "/img/ebook.jpg",
-    category: "EBOOKS",
-    date: "July 15, 2024",
-    views: 5330,
-    comments: 32,
-    likes: 476,
-    price: 14.99,
-  },
-  {
-    id: 4,
-    title: "ProVideo Editor Suite",
-    excerpt: "A powerful video editing software packed with features for creators and filmmakers.",
-    image: "/img/software.jpg",
-    category: "SOFTWARE",
-    date: "July 12, 2024",
-    views: 4572,
-    comments: 22,
-    likes: 389,
-    price: 29.99,
-  },
-  {
-    id: 5,
-    title: "The Digital Startup Toolkit",
-    excerpt: "A complete package of templates, assets, and tools for launching your online business.",
-    image: "/img/ebook.jpg",
-    category: "TOOLS",
-    date: "July 10, 2024",
-    views: 3984,
-    comments: 19,
-    likes: 318,
-    price: 24.99,
-  },
-  {
-    id: 6,
-    title: "Infinite Runner X",
-    excerpt: "Addictive arcade-style endless runner game with neon visuals and smooth controls.",
-    image: "/img/ebook.jpg",
-    category: "GAMES",
-    date: "July 8, 2024",
-    views: 5031,
-    comments: 25,
-    likes: 410,
-    price: 7.99,
-  },
-  {
-    id: 7,
-    title: "Acoustic Covers Collection",
-    excerpt: "Enjoy soothing acoustic renditions of popular hits in this digital music pack.",
-    image: "/img/ebook.jpg",
-    category: "MUSIC",
-    date: "July 5, 2024",
-    views: 4210,
-    comments: 17,
-    likes: 298,
-    price: 6.99,
-  },
-  {
-    id: 8,
-    title: "Design Like a Pro",
-    excerpt: "This eBook covers essential design principles, UI/UX tips, and real-world examples.",
-    image: "/img/ebook.jpg",
-    category: "EBOOKS",
-    date: "July 3, 2024",
-    views: 3480,
-    comments: 15,
-    likes: 260,
-    price: 11.99,
-  },
-  {
-    id: 9,
-    title: "CodeCraft IDE",
-    excerpt: "A lightweight, fast, and feature-rich code editor for web and software developers.",
-    image: "/img/ebook.jpg",
-    category: "SOFTWARE",
-    date: "July 1, 2024",
-    views: 4725,
-    comments: 20,
-    likes: 354,
-    price: 39.99,
-  },
-  {
-    id: 10,
-    title: "Marketing Funnel Builder Kit",
-    excerpt: "All-in-one tools for building high-converting sales funnels for any product or service.",
-    image: "/img/ebook.jpg",
-    category: "TOOLS",
-    date: "June 28, 2024",
-    views: 3592,
-    comments: 18,
-    likes: 289,
-    price: 21.99,
-  },
-]
+    window.onload = function() {
+        showToast("{{ session('success') }}", "success");
+    }
+</script>
+@endif
 
+@if(session('error'))
+<script>
+    window.onload = function() {
+        showToast("{{ session('error') }}", "error");
+    }
+</script>
+@endif
 
+<script>
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
 
-  // Get the current blog ID from the URL
-  const currentPostId = parseInt(window.location.pathname.split("/").pop());
-
-  // Find post by ID
-  const currentPost = blogPosts.find(p => p.id === currentPostId);
-
-  if (currentPost) {
-    // Inject content dynamically
-    document.querySelector(".category-badge").textContent = currentPost.category;
-    document.querySelector(".meta-info").innerHTML = `
-        <span><i class="fas fa-calendar"></i> ${currentPost.date}</span>
-        <span><i class="fas fa-eye"></i> ${currentPost.views.toLocaleString()}</span>
-        <span><i class="fas fa-comment"></i> ${currentPost.comments}</span>
-        <span><i class="fas fa-heart"></i> ${currentPost.likes}</span>
-    `;
-    document.querySelector(".detail-title").textContent = currentPost.title;
-    document.querySelector(".detail-subtitle").textContent = currentPost.excerpt;
-
-    document.querySelector(".content-section").innerHTML = `
-        <h2>About This Experience</h2>
-        <p>${currentPost.excerpt}</p>
-        <p>This is additional detail content for the post titled "${currentPost.title}".</p>
+    // Create toast
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <span>${message}</span>
+        <button class="close">&times;</button>
     `;
 
-    document.querySelector(".btn-primary").innerHTML = `<i class="fas fa-download"></i> Download Now - $${currentPost.price}`;
-  }
+    // Close button event
+    toast.querySelector('.close').addEventListener('click', () => {
+        toast.classList.add('hide');
+        setTimeout(() => toast.remove(), 400);
+    });
+
+    container.appendChild(toast);
+
+    // Auto remove
+    setTimeout(() => {
+        toast.classList.add('hide');
+        setTimeout(() => toast.remove(), 400);
+    }, 3000);
+}
 </script>
 
+<style>
+#toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.toast {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 250px;
+    max-width: 300px;
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    color: #fff;
+    font-family: sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateX(120%);
+    animation: slide-in 0.2s forwards;
+}
+.toast.success { background: #28a745; }
+.toast.error { background: #dc3545; }
+.toast .close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.toast.hide {
+    opacity: 0;
+    transform: translateX(120%);
+    transition: all 0.4s ease;
+}
+@keyframes slide-in {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+</style>
+
+
+
+
+  <script>
+    const blogPosts = @json($blogPosts);
+</script>
+
+
+
+    <script src="{{ asset('js/blog.js') }}"></script>
 </body>
 </html>

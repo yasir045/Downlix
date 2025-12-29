@@ -27,19 +27,132 @@
                 <p class="footer-description">
                     Your go-to place for top digital content—games, apps, eBooks, movies, and more. Keep discovering with our newest updates and offers.
                 </p>
+                <!-- Added link to User/Platform Guide -->
+                <p style="margin-top:15px;">
+    <a href="{{ url('/user-guide') }}" class="footer-link">How to Use DOWNLIX (Guide)</a>
+</p>
+
+<p style="margin-top:0px;">
+    <a href="{{ route('privacy') }}" class="footer-link">Privacy Policy</a>
+    <span style="margin:0 8px; color:#fff;">|</span>
+    <a href="{{ route('terms') }}" class="footer-link">Warning & Detection</a>
+</p>
+
+<style>
+.footer-link {
+    color: #ccc9ca;
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s, transform 0.3s;
+    font-size:12px;
+}
+
+.footer-link:hover {
+    color: #e02052;
+    transform: translateY(-2px);
+}
+</style>
+
+
             </div>
         </div>
         
         <div class="footer-bottom">
             <p class="copyright">&copy; All Rights Reserved - Downlix {{ date('Y') }}</p>
             <div class="social-links">
-                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61584249478611" class="social-link" target="_blank">
+    <i class="fab fa-facebook-f"></i>
+</a>
+
+<a href="https://www.reddit.com/u/Beautiful-Cheek-4965/s/UGVuY4PKnC" class="social-link" target="_blank">
+    <i class="fab fa-twitter"></i> <!-- Using twitter icon for reddit link -->
+</a>
+
+<a href="https://www.instagram.com/downlix25?igsh=OGFmZHp1bnVuZWZv" class="social-link" target="_blank">
+    <i class="fab fa-instagram"></i>
+</a>
+
+<a href="https://www.youtube.com/@Downlix25" class="social-link" target="_blank">
+    <i class="fab fa-youtube"></i>
+</a>
+
             </div>
         </div>
     </div>
 </footer>
+
+<style>
+       
+
+        /* Fixed Image Wrapper */
+        .fixed-image-wrapper {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            z-index: 999;
+            cursor: pointer;
+        }
+
+        /* Circular Image */
+        .fixed-image-wrapper img.fixed-image {
+            width: 100%;
+            height: 100%;
+            
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .fixed-image-wrapper:hover img.fixed-image {
+            transform: scale(1.1);
+        }
+
+        /* Scroll Ring */
+        .fixed-image-wrapper svg.scroll-ring {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .fixed-image-wrapper svg.scroll-ring circle.progress {
+            transition: stroke-dasharray 0.3s ease;
+            stroke-linecap: round;
+        }
+    </style>
+
+
+    <!-- Fixed Image with Scroll Ring -->
+   <div class="fixed-image-wrapper" id="scrollTopBtn">
+    <img src="{{ asset('img/home page.png') }}" alt="Home Page" class="fixed-image">
+</div>
+
+    <script>
+        // Update scroll progress
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+
+            const progressCircle = document.querySelector('.fixed-image-wrapper .progress');
+            progressCircle.setAttribute('stroke-dasharray', scrollPercent + ', 100');
+        });
+
+        // Scroll to top on click
+        document.getElementById('scrollTopBtn').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
 
 
 
@@ -134,3 +247,5 @@ function showToast(message, type = 'success') {
     to { transform: translateX(0); opacity: 1; }
 }
 </style>
+
+

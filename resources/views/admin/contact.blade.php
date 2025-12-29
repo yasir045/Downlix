@@ -48,6 +48,13 @@
   .close-modal:hover {
     color: #fff;
   }
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px; /* adjust width */
+    display: inline-block;
+}
+
 </style>
 
 <div class="clearfix"></div>
@@ -62,6 +69,11 @@
         <div class="d-flex justify-content-end mb-3">
           <input type="text" id="customerSearch" class="form-control w-25" placeholder="Search...">
         </div>
+<div class="mb-3">
+    <button class="btn btn-secondary btn-sm" onclick="filterMessages('all')">All</button>
+    <button class="btn btn-danger btn-sm" onclick="filterMessages('spam')">Spam</button>
+    <button class="btn btn-success btn-sm" onclick="filterMessages('normal')">Normal</button>
+</div>
 
         <div class="table-responsive">
           <table class="table table-hover" id="customersTable">
@@ -78,25 +90,39 @@
             </thead>
             <tbody>
               @forelse($messages as $index => $msg)
-              <tr>
-                <td>{{ $index + 1 }}</td>
-                <td>{{ $msg->name }}</td>
-                <td>{{ $msg->email }}</td>
-                <td>{{ $msg->phone }}</td>
-                <td>{{ Str::limit($msg->subject, 10) }}</td>
-                <td>
-                  {{ Str::limit($msg->message, 5) }}
-                  <button class="btn btn-sm btn-info" onclick="openModal('viewModal{{ $msg->id }}')">View</button>
-                </td>
-                <td>
-                  <button class="btn btn-sm btn-success" onclick="openModal('replyModal{{ $msg->id }}')">Reply</button>
-                  <form method="POST" action="{{ route('admin.messages.delete', $msg->id) }}" class="d-inline">
-                    @csrf
-                    @method('DELETE')
-                    <button class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
-                  </form>
-                </td>
-              </tr>
+           <tr>
+    <td>{{ $index + 1 }}</td>
+    <td style="display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+    <span>{{ Str::limit($msg->name, 10) }}</span>
+    @if($msg->is_spam)
+        <span class="badge badge-warning" title="Marked as Spam">
+            <i class="fa fa-exclamation-triangle"></i> Spam
+        </span>
+    @endif
+</td>
+
+    <td>{{ Str::limit($msg->email, 10) }}</td>
+    <td>{{ $msg->phone }}</td>
+    <td>
+        {{ Str::limit($msg->subject, 10) }}
+        @if($msg->is_spam)
+            <i class="fa fa-exclamation-circle text-warning" title="Spam message"></i>
+        @endif
+    </td>
+    <td>
+        <button class="btn btn-sm btn-info" onclick="openModal('viewModal{{ $msg->id }}')">View</button>
+    </td>
+    <td>
+        <button class="btn btn-sm btn-success" onclick="openModal('replyModal{{ $msg->id }}')">Reply</button>
+        <form method="POST" action="{{ route('admin.messages.delete', $msg->id) }}" class="d-inline">
+            @csrf
+            @method('DELETE')
+            <button class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+        </form>
+    </td>
+</tr>
+
+
               @empty
               <tr><td colspan="7" class="text-center">No messages found.</td></tr>
               @endforelse
@@ -165,6 +191,23 @@
       }
     });
   };
+
+  function filterMessages(type) {
+    const rows = document.querySelectorAll("#customersTable tbody tr");
+    rows.forEach(row => {
+        const spamBadge = row.querySelector('.badge-warning'); // check for spam badge
+        const isSpam = spamBadge !== null; // if badge exists, it's spam
+
+        if (type === 'all') {
+            row.style.display = '';
+        } else if (type === 'spam') {
+            row.style.display = isSpam ? '' : 'none';
+        } else if (type === 'normal') {
+            row.style.display = !isSpam ? '' : 'none';
+        }
+    });
+}
+
 </script>
 
 @include('admin.footer')

@@ -8,15 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('purchases', function (Blueprint $table) {
-            $table->string('payment_status')->default('unpaid')->after('publisher_earning');
+        Schema::table('uploads', function (Blueprint $table) {
+            $table->unsignedBigInteger('user_id')->nullable()->after('category_id');
         });
     }
 
     public function down(): void
     {
-        Schema::table('purchases', function (Blueprint $table) {
-            $table->dropColumn('payment_status');
+        Schema::table('uploads', function (Blueprint $table) {
+            $table->dropColumn('user_id');
         });
     }
 };

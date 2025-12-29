@@ -115,10 +115,31 @@ public function stripePayment(Request $request)
     }
 
     // ✅ Payment Success
-    public function success()
-    {
-        return redirect()->route('user.dashboard')->with('success', 'Payment completed successfully.');
+    // ✅ Payment Success
+public function success()
+{
+    $user = Auth::user();
+    $cart = session()->get('cart', []);
+
+    if (!empty($cart)) {
+        foreach ($cart as $id => $item) {
+            \App\Models\Purchase::create([
+                'user_id' => $user->id,
+                'upload_id' => $id,
+                'item_title' => $item['title'],
+                'item_type' => $item['type'],
+                'price' => $item['price'],
+                'payment_status' => 'paid',
+            ]);
+        }
+        session()->forget('cart');
     }
+
+    // ✅ Redirect directly to user dashboard after payment success
+     return redirect()->route('user.dashboard')->with('success', 'Payment completed successfully!');
+
+}
+
 
     public function paypalCapture(Request $request)
 {
